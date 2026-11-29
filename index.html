@@ -1,0 +1,797 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>GTS Website</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Goedkope Truitjes Suriname N.V. levert T-shirts en poloshirts voor kinderen en volwassenen. Wij nemen scholen de administratie en distributie van het schooluniform uit handen. Bindastraat 68, Paramaribo.">
+<meta name="theme-color" content="#4b5057">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_SR">
+<meta property="og:site_name" content="Goedkope Truitjes Suriname N.V.">
+<meta property="og:title" content="Goedkope Truitjes Suriname N.V. | Schooluniformen, T-shirts en polo's">
+<meta property="og:description" content="T-shirts en poloshirts voor scholen, bedrijven en particulieren. Wij regelen de administratie en distributie van uw schooluniform.">
+<meta property="og:image" content="img/og-image.jpg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/gts-hero-01-800.webp" imagesrcset="img/gts-hero-01-800.webp 800w, img/gts-hero-01-941.webp 941w" imagesizes="100vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ClothingStore",
+  "name": "Goedkope Truitjes Suriname N.V.",
+  "description": "Leverancier van T-shirts en poloshirts voor kinderen en volwassenen, voor scholen, bedrijven en particulieren.",
+  "address": {"@type": "PostalAddress", "streetAddress": "Bindastraat 68", "addressLocality": "Paramaribo", "addressCountry": "SR"},
+  "telephone": "+31637728128",
+  "email": "info@goedkopetruitjes.com",
+  "sameAs": ["https://www.facebook.com/profile.php?id=100059966017037", "https://www.instagram.com/goedkopetruitjes/"]
+}
+</script>
+<style>
+/* Layout: full-bleed photo slideshow opens the page; sections alternate white, mist and a deep-green band for schools; halftone dots echo the logo badge. */
+:root{
+  --ink:#15171b;          /* tekst, uit het zwart-wit logo */
+  --ink-soft:#4a4f57;
+  --paper:#eceef0;        /* lichtgrijze achtergrond i.p.v. wit */
+  --card:#ffffff;         /* tekstkaders blijven wit */
+  --mist:#e1e4e7;         /* iets donkerder grijs voor afwisseling */
+  --green:#33373c;        /* donkergrijs voor knoppen en accenten */
+  --green-deep:#4b5057;   /* licht-donkergrijs voor vlakken */
+  --red:#c8102e;          /* Surinaams rood, spaarzaam */
+  --sun:#f7c600;          /* geel van de ster, voor accenten */
+  --line:rgba(21,23,27,.12);
+  --wa:#25d366;
+  --display:"EB Garamond",Garamond,"Times New Roman",Georgia,serif;
+  --body:"EB Garamond",Garamond,"Times New Roman",Georgia,serif;
+  --radius:14px;
+  --wrap:1180px;
+  --gutter-l:max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(20px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.005em;margin:0;text-wrap:balance;font-weight:600}
+p{margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.eyebrow::before{content:"";width:22px;height:3px;background:currentColor;border-radius:2px}
+.dots{background-image:radial-gradient(var(--line) 1.4px,transparent 1.6px);background-size:12px 12px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 1rem/1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-sun{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.btn-sun:hover{box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-deep)}
+.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
+.btn-wa{background:var(--wa);color:#0b2e17}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(236,238,240,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:92px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand img{height:66px;width:auto;border-radius:8px;flex:none}
+.brand span{font-family:var(--display);font-weight:600;font-size:1.02rem;line-height:1.05}
+.brand small{display:block;font-family:var(--body);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.head-left{display:flex;align-items:center;gap:22px;min-width:0}
+.topinfo{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--line);display:flex;flex-wrap:wrap;column-gap:14px;row-gap:2px;max-width:560px;font-size:.84rem;line-height:1.35;color:var(--ink-soft)}
+.topinfo{flex-direction:column}
+.topinfo li{white-space:nowrap}
+.topinfo .sep{margin:0 10px;color:rgba(21,23,27,.3)}
+.topinfo b{color:var(--ink);font-weight:700}
+.topinfo a{text-decoration:none}
+.topinfo a:hover{text-decoration:underline}
+.menu-info{display:none}
+.menu{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:10px 12px;border-radius:999px;font-weight:600;font-size:.96rem;text-decoration:none}
+.menu a:hover{background:var(--mist)}
+.menu a.btn{display:inline-flex;min-height:44px;padding:0 20px;margin-left:8px;color:#fff}
+.menu a.btn:hover{background:var(--green-deep)}
+.menu-toggle{display:none;width:48px;height:48px;border:0;border-radius:12px;background:var(--mist);cursor:pointer;align-items:center;justify-content:center}
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:22px;height:2.5px;background:var(--ink);border-radius:2px;position:relative;transition:transform .25s ease}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0}
+.menu-toggle span::before{top:-7px}.menu-toggle span::after{top:7px}
+.menu-toggle[aria-expanded="true"] span{background:transparent}
+.menu-toggle[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* Hero slideshow */
+.hero{position:relative;isolation:isolate;min-height:min(82svh,760px);display:flex;align-items:flex-end;color:#fff;background:var(--green-deep);overflow:hidden}
+.slides{position:absolute;inset:0;z-index:-2;margin:0;padding:0;list-style:none}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;overflow:hidden}
+.slide.is-active{opacity:1;z-index:1}
+.slide.is-leaving{opacity:0;z-index:0}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .fg{transform:scale(1.02);will-change:transform}
+.slide.portrait .fg{object-position:50% 30%}
+.slide .bg{display:none}
+.slide.is-active .fg{animation:kenburns 3.8s ease-out forwards}
+.slide:nth-child(even).is-active .fg{animation-name:kenburns-alt}
+/* staande foto's: op brede schermen helemaal tonen, met een vervaagde versie als achtergrond */
+@media (min-width:681px){
+  .slide.portrait .bg{display:block;filter:blur(28px) brightness(.55) saturate(1.15);transform:scale(1.2)}
+  .slide.portrait .fg{object-fit:contain;object-position:82% 50%}
+}
+@keyframes kenburns{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.2%,-1%,0)}}
+@keyframes kenburns-alt{from{transform:scale(1.12) translate3d(1%,0,0)}to{transform:scale(1.03) translate3d(0,-.6%,0)}}
+/* glans: een lichtstreep die eenmaal per foto voorbij glijdt */
+.slide::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.0) 44%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 56%,transparent 58%);transform:translateX(-60%);pointer-events:none;mix-blend-mode:soft-light}
+.slide.is-active::after{animation:gloss 2.2s .35s ease-in-out forwards}
+@keyframes gloss{to{transform:translateX(60%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(28,30,34,.86) 0%,rgba(28,30,34,.62) 38%,rgba(28,30,34,.08) 72%),
+  linear-gradient(0deg,rgba(28,30,34,.55) 0%,transparent 40%)}
+.hero-inner{width:100%;padding-block:120px 64px;display:grid;gap:26px}
+.hero-copy{max-width:620px;display:grid;gap:22px}
+.hero .eyebrow{color:var(--sun)}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem);font-weight:600}
+.hero h1 em{font-style:normal;color:var(--sun);display:block;font-size:.62em;margin-top:.25em}
+.hero-lead{font-size:clamp(1.06rem,1.6vw,1.22rem);max-width:540px;color:rgba(255,255,255,.92)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero-controls{display:flex;align-items:center;gap:14px}
+.progress{display:flex;gap:5px;flex:1;max-width:420px}
+.progress button{flex:1;height:14px;padding:5px 0;border:0;background:transparent;cursor:pointer}
+.progress button::before{content:"";display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.35);background-image:linear-gradient(var(--sun),var(--sun));background-repeat:no-repeat;background-size:0 100%}
+.progress button.done::before{background-size:100% 100%}
+.progress button.is-active::before{animation:fill 3s linear forwards}
+.hero.paused .progress button.is-active::before{animation-play-state:paused}
+@keyframes fill{to{background-size:100% 100%}}
+.pause{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(0,0,0,.2);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.pause svg{width:16px;height:16px}
+
+/* Audiences */
+.section{padding-block:clamp(64px,9vw,112px)}
+.section-head{display:grid;gap:14px;max-width:720px;margin-bottom:44px}
+.section-head h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:600}
+.section-head p{font-size:1.1rem;color:var(--ink-soft)}
+.audiences{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:18px}
+.aud{position:relative;display:grid;align-content:end;gap:10px;padding:28px;border-radius:var(--radius);background:var(--mist);min-height:220px;overflow:hidden;text-decoration:none}
+.aud h3{font-size:1.6rem;font-weight:600}
+.aud p{color:var(--ink-soft);max-width:44ch}
+.aud .more{font-weight:700;color:var(--green);display:inline-flex;align-items:center;gap:8px}
+.aud .more::after{content:"→";transition:transform .2s}
+.aud:hover .more::after{transform:translateX(4px)}
+.aud-photo{color:#fff;background:var(--green-deep)}
+.aud-school{grid-row:span 2;min-height:520px}
+.aud-rot img{opacity:0;transition:opacity .9s ease,transform .8s ease}
+.aud-rot img.on{opacity:1}
+.aud-small{min-height:250px;padding:22px 24px;gap:6px}
+.aud-small h3{font-size:1.3rem}
+.aud-small p{font-size:.9rem;line-height:1.45}
+.aud-small .more{font-size:.92rem}
+.aud-small.aud-photo::before{background:linear-gradient(0deg,rgba(28,30,34,.96) 18%,rgba(28,30,34,.6) 55%,rgba(28,30,34,.08) 100%)}
+.aud-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .8s ease}
+.aud-photo:hover img{transform:scale(1.04)}
+.aud-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(28,30,34,.92) 10%,rgba(28,30,34,.25) 70%)}
+.aud-photo>*:not(img){position:relative;z-index:2}
+.aud-photo p{color:rgba(255,255,255,.9)}
+.aud-photo .more{color:var(--sun)}
+.tag{justify-self:start;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--sun);color:var(--ink)}
+.aud-num{position:absolute;top:22px;right:24px;font-family:var(--display);font-weight:600;font-size:4.5rem;line-height:1;color:rgba(21,23,27,.07)}
+
+/* Samenwerking */
+.band{background:var(--green-deep);color:#fff;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background-image:radial-gradient(rgba(247,198,0,.22) 1.6px,transparent 1.8px);background-size:13px 13px;pointer-events:none}
+.band .eyebrow{color:var(--sun)}
+.question{font-size:clamp(1.9rem,4.4vw,3.4rem);font-weight:600;max-width:22ch;margin-top:18px}
+.question .q{color:var(--sun)}
+.coop{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);margin-top:44px;align-items:start}
+.coop-lead{font-size:1.18rem;color:rgba(255,255,255,.9);display:grid;gap:18px}
+.benefits{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:22px}
+.benefits li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.benefits .ico{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--sun)}
+.benefits .ico svg{width:22px;height:22px}
+.benefits h3{font-family:var(--body);font-size:1.08rem;font-weight:700;letter-spacing:0;font-variation-settings:normal;margin-bottom:4px}
+.benefits p{color:rgba(255,255,255,.78);font-size:.98rem}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.collage figure{margin:0;border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.06)}
+.collage figure:first-child{grid-column:span 2;aspect-ratio:16/10}
+.collage figure:not(:first-child){aspect-ratio:1/1}
+.collage img{width:100%;height:100%;object-fit:cover}
+.steps{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.18)}
+.steps li{padding:26px 24px 0 0;display:grid;gap:8px;align-content:start}
+.steps li+li{padding-left:24px;border-left:1px solid rgba(255,255,255,.18)}
+.steps .n{font-family:var(--display);font-weight:600;font-size:2.4rem;line-height:1;color:var(--sun)}
+.steps h3{font-family:var(--body);font-size:1.05rem;font-weight:700;font-variation-settings:normal;letter-spacing:0}
+.steps p{color:rgba(255,255,255,.78);font-size:.96rem}
+.coop-cta{margin-top:64px;padding:32px;border-radius:var(--radius);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px}
+.coop-cta p{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.2;max-width:28ch}
+.coop-cta .actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Over ons */
+.about{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,80px);align-items:center}
+.about-photo{position:relative}
+.about-videos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about-videos{align-items:start}
+.about-videos video{display:block;width:100%;height:auto;border-radius:var(--radius);background:var(--green-deep)}
+.about-videos video:nth-child(2){margin-top:36px}
+.about-photo{isolation:isolate}
+.about-photo::before{content:"";position:absolute;inset:auto -18px -18px auto;width:62%;height:62%;z-index:-1;border-radius:var(--radius);background-image:radial-gradient(var(--green) 1.6px,transparent 1.8px);background-size:12px 12px;opacity:.35}
+.about-photo .sticker{position:absolute;left:-22px;top:-44px;width:128px;z-index:2;height:auto;aspect-ratio:auto;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:rotate(-5deg)}
+.about-text{display:grid;gap:18px}
+.about-text h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:600}
+.about-text p{color:var(--ink-soft);font-size:1.08rem}
+.director{margin-top:10px;padding:26px 28px;border-radius:var(--radius);background:var(--card);display:grid;gap:10px;border-left:4px solid var(--red)}
+.director h3{font-size:1.45rem;font-weight:600}
+.director .role{font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.director p{font-size:1rem}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.facts span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.9rem}
+
+/* Contact */
+.contact-sec{background:var(--mist)}
+.contact{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:start}
+.card{background:var(--card);border-radius:var(--radius);padding:clamp(24px,4vw,40px);box-shadow:0 1px 0 var(--line),0 20px 40px -24px rgba(51,55,60,.25)}
+form{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-weight:700;font-size:.95rem}
+.field .hint{font-size:.85rem;color:var(--ink-soft)}
+.field input,.field textarea,.field select{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1.5px solid #c9cfc8;border-radius:10px;padding:13px 14px;transition:border-color .15s,box-shadow .15s}
+.field textarea{min-height:140px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(51,55,60,.15)}
+.field.invalid input,.field.invalid textarea{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.1)}
+.error{display:none;color:var(--red);font-size:.88rem;font-weight:600}
+.field.invalid .error{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.privacy{font-size:.88rem;color:var(--ink-soft);max-width:36ch}
+.form-status{padding:14px 16px;border-radius:10px;font-weight:600}
+.form-status.err{background:rgba(200,16,46,.08);color:#8f0b21}
+.thanks{display:grid;gap:14px;justify-items:start;text-align:left}
+.thanks .check{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.thanks .check svg{width:32px;height:32px}
+.thanks h3{font-size:1.9rem;font-weight:600}
+.thanks p{color:var(--ink-soft)}
+.details{display:grid;gap:18px}
+.details dl{margin:0;display:grid;gap:14px}
+.details dt{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.details dd{margin:2px 0 0;font-weight:600}
+.details dd a{text-decoration:none;border-bottom:1.5px solid var(--sun)}
+.qr{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
+.qr img{width:96px;height:96px;border-radius:8px}
+.qr p{font-size:.95rem;color:var(--ink-soft)}
+.qr strong{display:block;color:var(--ink)}
+
+/* Social */
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.soc{background:var(--card);display:flex;align-items:center;gap:18px;padding:24px;border-radius:var(--radius);border:1.5px solid var(--line);text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;min-width:0}
+.soc:hover{transform:translateY(-3px);border-color:transparent;box-shadow:0 18px 36px -18px rgba(0,0,0,.35)}
+.soc .logo{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none;color:#fff}
+.soc .logo svg{width:30px;height:30px}
+.soc-wa .logo{background:#25d366}
+.soc-fb .logo{background:#0866ff}
+.soc-ig .logo{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.soc b{display:block;font-size:1.1rem}
+.soc span{color:var(--ink-soft);font-size:.95rem;overflow-wrap:anywhere}
+.soc .ext{margin-left:auto;color:var(--ink-soft);flex:none}
+
+/* Footer */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.82);padding-block:56px calc(28px + env(safe-area-inset-bottom,0px))}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px}
+.foot-brand{display:flex;gap:16px;align-items:flex-start}
+.foot-brand img{width:120px;height:auto;flex:none;border-radius:8px}
+.foot-brand strong{color:#fff;font-family:var(--display);font-size:1.25rem;display:block;margin-bottom:6px}
+.foot h4{margin:0 0 12px;color:#fff;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--sun)}
+.foot-bottom{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:.9rem}
+.credit{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:rgba(255,255,255,.7)}
+.credit .pill{background:#f4f6fa;border-radius:10px;padding:7px 12px;display:inline-flex;transition:transform .2s}
+.credit:hover .pill{transform:translateY(-2px)}
+.credit img{height:26px;width:auto}
+
+/* WhatsApp floating */
+.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;height:60px;padding:0 20px 0 16px;border-radius:999px;background:var(--wa);color:#0b2e17;font-weight:700;text-decoration:none;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.05)}
+.wa-float svg{width:28px;height:28px}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:ping 2.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* Reveal */
+.reveal{transition:opacity .7s ease,transform .7s ease}
+.js .reveal.pre{opacity:0;transform:translateY(18px)}
+
+/* Responsive */
+@media (max-width:1260px){
+  .menu-toggle{display:inline-flex}
+  .menu-info{display:block;padding:12px 12px 4px;font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
+  .menu-info b{color:var(--ink)}
+  .menu{position:fixed;left:0;right:0;top:calc(92px + env(safe-area-inset-top,0px));flex-direction:column;align-items:stretch;gap:4px;padding:16px var(--gutter-r) 24px var(--gutter-l);background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(0,0,0,.25);transform:translateY(-12px);opacity:0;visibility:hidden;transition:.2s ease}
+  .menu.open{transform:none;opacity:1;visibility:visible}
+  .menu a{padding:14px 12px;font-size:1.06rem}
+  .menu .btn{margin:8px 0 0}
+  }
+@media (max-width:960px){
+  .coop,.about,.contact{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:28px}
+  .steps li:nth-child(3){padding-left:0;border-left:0}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:span 2}
+  .socials{grid-template-columns:1fr}
+  .about-photo{max-width:520px}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .hero{min-height:auto}
+  .hero::before{background:linear-gradient(0deg,rgba(28,30,34,.94) 0%,rgba(28,30,34,.78) 48%,rgba(28,30,34,.2) 100%)}
+  .hero-inner{padding-block:200px 40px}
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-controls{padding-right:72px}
+  .audiences{grid-template-columns:1fr}
+  .aud-school{grid-row:auto;min-height:380px}
+  .row{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li+li{padding:20px 0 0;border-left:0}
+  .steps li+li{border-top:1px solid rgba(255,255,255,.18)}
+  .coop-cta .actions,.coop-cta .btn{width:100%}
+  .foot{grid-template-columns:1fr}
+  .foot-brand{grid-column:auto}
+  .wa-float{padding:0;width:60px;justify-content:center}
+  .wa-float .lbl{display:none}
+  .brand img{height:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .slide.is-active .fg,.slide.is-active::after,.wa-float::before{animation:none}
+  .aud-rot img{transition:none}
+  .slide{transition-duration:.3s}
+  .reveal,.js .reveal.pre{opacity:1;transform:none;transition:none}
+  .btn:hover,.soc:hover{transform:none}
+}
+@media (max-width:860px){.topinfo{display:none}}
+</style>
+
+<a class="skip" href="#inhoud">Direct naar de inhoud</a>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Hoofdmenu">
+    <div class="head-left">
+      <a class="brand" href="#welkom" aria-label="Goedkope Truitjes Suriname N.V., naar boven">
+        <img src="img/logo-new.webp" width="600" height="430" alt="Logo Goedkope Truitjes Suriname N.V.">
+      </a>
+      <ul class="topinfo" aria-label="Bedrijfsgegevens">
+        <li><b>Adres:</b> Bindastraat no. 68, Paramaribo - Suriname</li>
+        <li><b>App:</b> <a href="https://wa.me/31637728128" target="_blank" rel="noopener">(+31) 6 377 28128</a><span class="sep">|</span><b>E-mail:</b> <a href="mailto:info@goedkopetruitjes.com">info@goedkopetruitjes.com</a></li>
+        <li><b>Openingstijden:</b> Ma t/m vrijdag: 09:00 - 16:00 &nbsp;·&nbsp; Za: 09:00 - 13:00</li>
+      </ul>
+    </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu openen"><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#welkom">Welkom</a></li>
+      <li><a href="#samenwerking">Voor scholen</a></li>
+      <li><a href="#over-ons">Over ons</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-green" href="https://wa.me/31637728128" target="_blank" rel="noopener">App ons</a></li>
+      <li class="menu-info"><b>Adres:</b> Bindastraat no. 68, Paramaribo - Suriname<br><b>App:</b> (+31) 6 377 28128<br><b>E-mail:</b> info@goedkopetruitjes.com<br><b>Openingstijden:</b> Ma t/m vrijdag: 09:00 - 16:00 · Za: 09:00 - 13:00</li>
+    </ul>
+  </nav>
+</header>
+
+<main id="inhoud">
+  <!-- 1. WELKOM -->
+  <section class="hero" id="welkom" aria-label="Welkom">
+    <ul class="slides" id="slides" aria-hidden="true">
+      <li class="slide portrait is-active"><img class="bg" src="img/gts-hero-01-800.webp" alt=""><img class="fg" src="img/gts-hero-01-800.webp" srcset="img/gts-hero-01-800.webp 800w, img/gts-hero-01-941.webp 941w" sizes="100vw" width="941" height="1670" alt="" fetchpriority="high"></li>
+    </ul>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">T-shirts en polo's in dry fit en katoen voor zowel kinderen als volwassenen</span>
+        <h1>Zorgeloos arrangeren van schooluniformen. <em>Met meer dan 15 jaren ervaring.</em></h1>
+        <p class="hero-lead">Goedkope Truitjes Suriname N.V. levert T-shirts en poloshirts voor kinderen en volwassenen. Voor scholen, bedrijven en particulieren. Met uw logo, in uw kleuren, voor een eerlijke prijs.</p>
+        <div class="hero-cta">
+          <a class="btn btn-sun" href="#samenwerking">Samenwerken als school</a>
+          <a class="btn btn-ghost" href="https://wa.me/31637728128" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>App ons direct</a>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <div class="progress" id="progress" role="group" aria-label="Foto's"></div>
+        <button class="pause" id="pause" type="button" aria-label="Diavoorstelling pauzeren">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOOR WIE -->
+  <section class="section" aria-labelledby="voor-wie-titel">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Onze klanten</span>
+        <h2 id="voor-wie-titel">Eén leverancier voor school, werk en thuis.</h2>
+        <p>Wij leveren T-shirts en poloshirts in vele kleuren en maten. Van kindermaat tot volwassen maat, met of zonder logo, zowel in katoen als dry fit.</p>
+      </div>
+      <div class="audiences">
+        <a class="aud aud-photo aud-school aud-rot reveal" href="#samenwerking">
+          <img class="on" src="img/gts-a01-800.webp" srcset="img/gts-a01-800.webp 800w, img/gts-a01-1448.webp 1448w" sizes="(max-width:680px) 100vw, 55vw" width="1448" height="1086" loading="lazy" alt="Broer en zus in grijze schoolshirts met logo voor hun school">
+          <img src="img/gts-a02-800.webp" srcset="img/gts-a02-800.webp 800w, img/gts-a02-1448.webp 1448w" sizes="(max-width:680px) 100vw, 55vw" width="1448" height="1086" loading="lazy" alt="Twee kinderen in paarse en oranje schoolpolo's op het schoolplein">
+          <img src="img/gts-a03-800.webp" srcset="img/gts-a03-800.webp 800w, img/gts-a03-1086.webp 1086w" sizes="(max-width:680px) 100vw, 55vw" width="1086" height="1448" loading="lazy" alt="Twee kleuters in groene en rode schoolshirts voor hun peuterschool" style="object-position:50% 35%">
+          <span class="tag">Onze specialiteit</span>
+          <h3>Scholen</h3>
+          <p>Wij verzorgen het complete schooluniform. Van shirt met schoollogo tot bestellingen, administratie en verdeling.</p>
+          <span class="more">Lees hoe wij scholen helpen</span>
+        </a>
+        <a class="aud aud-photo aud-small reveal" href="#contact" data-onderwerp="Bedrijfskleding">
+          <img src="img/gts-zakelijk-800.webp" srcset="img/gts-zakelijk-800.webp 800w, img/gts-zakelijk-1200.webp 1200w" sizes="(max-width:680px) 100vw, 45vw" width="1200" height="900" loading="lazy" alt="Medewerker in zwarte bedrijfspolo met geborduurde logo's serveert gerechten">
+          <h3>Bedrijven en organisaties</h3>
+          <p>Bedrijfskleding en promotieshirts met uw logo. Voor uw team, uw evenement of uw campagne.</p>
+          <span class="more">Vraag een offerte aan</span>
+        </a>
+        <a class="aud aud-photo aud-small reveal" href="#contact" data-onderwerp="Particuliere bestelling">
+          <img src="img/gts-b01-800.webp" srcset="img/gts-b01-800.webp 800w, img/gts-b01-1085.webp 1085w" sizes="(max-width:680px) 100vw, 45vw" width="1085" height="1449" loading="lazy" alt="Man in een donkergroene polo met opdruk" style="object-position:50% 30%">
+          <h3>Particulieren</h3>
+          <p>T-shirts en polo's voor het hele gezin. Ook in kindermaten en in kleine aantallen.</p>
+          <span class="more">Stel uw vraag</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SAMENWERKING -->
+  <section class="section band" id="samenwerking" aria-labelledby="samenwerking-titel">
+    <div class="wrap">
+      <span class="eyebrow">Voor schoolbesturen en schoolleiding</span>
+      <h2 class="question reveal" id="samenwerking-titel">Wilt u, zoals vele anderen, dat wij de zorg voor de administratie en distributie van het schooluniform uit uw handen nemen<span class="q">?</span></h2>
+      <div class="coop">
+        <div>
+          <div class="coop-lead reveal">
+            <p>Een schooluniform regelen kost veel tijd. Maten opnemen, bestellingen bijhouden, betalingen controleren en nabestellingen verwerken. Dat werk nemen wij van u over.</p>
+            <p>Zo houdt uw team tijd over voor waar het om draait: het onderwijs.</p>
+          </div>
+          <ul class="benefits">
+            <li class="reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <div><h3>Minder werk voor uw school</h3><p>Wij beheren de bestellingen en de administratie. Uw personeel hoeft geen lijsten en betalingen meer bij te houden.</p></div></li>
+            <li class="reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
+              <div><h3>Geen voorraad op school</h3><p>Wij bewaren de voorraad en zorgen voor de verdeling. U heeft geen opslagruimte nodig.</p></div></li>
+            <li class="reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+              <div><h3>Eén vast aanspreekpunt</h3><p>Ouders en school weten waar zij terechtkunnen met vragen over maten, levering en nabestellingen.</p></div></li>
+            <li class="reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 6.6 16 3a4 4 0 0 1-8 0L3.6 6.6 6 11l2-1v11h8V10l2 1z"/></svg></span>
+              <div><h3>Uniform in uw huisstijl</h3><p>Shirts en polo's met uw schoollogo, in de kleuren van uw school. Het hele schooljaar door dezelfde kwaliteit.</p></div></li>
+          </ul>
+        </div>
+        <div class="collage reveal">
+          <figure><img src="img/gts-2695-800.webp" srcset="img/gts-2695-800.webp 800w, img/gts-2695-1600.webp 1600w" sizes="(max-width:960px) 100vw, 45vw" width="1600" height="1067" loading="lazy" alt="Blauw schoolshirt met rond schoollogo"></figure>
+          <figure><img src="img/gts-2701-800.webp" width="800" height="533" loading="lazy" alt="Geel sportshirt met schoollogo"></figure>
+          <figure><img src="img/gts-2676-800.webp" width="800" height="533" loading="lazy" alt="Stapels zwarte en blauwe schoolshirts met logo"></figure>
+        </div>
+      </div>
+
+
+      <div class="coop-cta reveal">
+        <p>Klaar voor een uniform zonder zorgen? Plan een vrijblijvende kennismaking.</p>
+        <div class="actions">
+          <a class="btn btn-sun" href="#contact" data-onderwerp="Samenwerking schooluniform">Plan een kennismaking</a>
+          <a class="btn btn-wa" href="https://wa.me/31637728128?text=Goedendag%2C%20ik%20wil%20graag%20meer%20weten%20over%20het%20schooluniform%20voor%20onze%20school." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>App over uw school</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. OVER ONS -->
+  <section class="section" id="over-ons" aria-labelledby="over-ons-titel">
+    <div class="wrap about">
+      <div class="about-photo reveal">
+        <div class="about-videos">
+          <video src="img/gts-c01.mp4" poster="img/gts-c01-poster.jpg" muted loop playsinline preload="none" width="540" height="723" aria-label="Video van Goedkope Truitjes Suriname N.V. (1)"></video>
+          <video src="img/gts-c02.mp4" poster="img/gts-c02-poster.jpg" muted loop playsinline preload="none" width="540" height="810" aria-label="Video van Goedkope Truitjes Suriname N.V. (2)"></video>
+        </div>
+        <img class="sticker" src="img/logo-new.webp" width="600" height="430" loading="lazy" alt="">
+      </div>
+      <div class="about-text reveal">
+        <span class="eyebrow">Over ons</span>
+        <h2 id="over-ons-titel">Een betrouwbare partner uit Paramaribo.</h2>
+        <p>Goedkope Truitjes Suriname N.V. is gevestigd aan de Bindastraat in Paramaribo. Wij leveren T-shirts en poloshirts in vele kleuren en maten, voor kinderen en volwassenen.</p>
+        <p>Scholen, bedrijven en particulieren kiezen voor ons om drie redenen: een scherpe prijs, goede kwaliteit en afspraken die wij nakomen. Grote of kleine bestelling, u krijgt altijd duidelijke afspraken over prijs, levertijd en kwaliteit.</p>
+        <div class="director">
+          <span class="role">Directie</span>
+          <h3>Latrell Inderson</h3>
+          <p>Latrell Inderson is directeur van Goedkope Truitjes Suriname N.V. en het vaste aanspreekpunt voor schoolbesturen en zakelijke klanten. De directie staat voor een heldere werkwijze: korte lijnen, vaste afspraken en een uniform dat op tijd bij de leerling is.</p>
+        </div>
+        <div class="facts" aria-label="Kerngegevens">
+          <span>Bindastraat 68, Paramaribo</span><span>KKF 166754</span><span>Kinder- en volwassenmaten</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONTACT -->
+  <section class="section contact-sec" id="contact" aria-labelledby="contact-titel">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Contact</span>
+        <h2 id="contact-titel">Stel uw vraag of vraag een offerte aan.</h2>
+        <p>Vul het formulier in. Wij nemen zo snel mogelijk contact met u op. Liever direct contact? App ons.</p>
+      </div>
+      <div class="contact">
+        <div class="card" id="form-card">
+          <form id="contact-form" novalidate data-endpoint="">
+            <div class="row">
+              <div class="field">
+                <label for="naam">Naam</label>
+                <input id="naam" name="naam" type="text" autocomplete="name" required minlength="2" aria-describedby="naam-err">
+                <span class="error" id="naam-err">Vul uw naam in.</span>
+              </div>
+              <div class="field">
+                <label for="email">E-mailadres</label>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err">
+                <span class="error" id="email-err">Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.com.</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="app">Appnummer (WhatsApp)</label>
+              <input id="app" name="appnummer" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+597 8123456" aria-describedby="app-hint app-err">
+              <span class="hint" id="app-hint">Met landcode, zodat wij u kunnen appen.</span>
+              <span class="error" id="app-err">Vul een geldig appnummer in, met landcode. Bijvoorbeeld +597 8123456.</span>
+            </div>
+            <div class="field">
+              <label for="vraag">Omschrijving van uw vraag</label>
+              <textarea id="vraag" name="vraag" required minlength="10" placeholder="Bijvoorbeeld: wij zoeken polo's met schoollogo voor 350 leerlingen." aria-describedby="vraag-err"></textarea>
+              <span class="error" id="vraag-err">Beschrijf uw vraag in minimaal 10 tekens.</span>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="website">Laat dit veld leeg</label><input id="website" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="form-status err" id="form-error" role="alert" hidden></div>
+            <div class="form-foot">
+              <p class="privacy">Wij gebruiken uw gegevens alleen om uw vraag te beantwoorden.</p>
+              <button class="btn btn-green" type="submit" id="submit-btn">Verstuur uw vraag</button>
+            </div>
+          </form>
+          <div class="thanks" id="thanks" hidden tabindex="-1">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <h3 id="thanks-title">Bedankt voor uw bericht.</h3>
+            <p>Uw vraag is verstuurd naar info@goedkopetruitjes.com. Wij nemen zo snel mogelijk contact met u op via e-mail of WhatsApp.</p>
+            <p><em>Let op: dit is de voorbeeldweergave. Hier wordt niets echt verstuurd.</em></p>
+            <button class="btn btn-ghost" type="button" id="again">Nog een vraag stellen</button>
+          </div>
+        </div>
+
+        <aside class="card details" aria-label="Bedrijfsgegevens">
+          <dl>
+            <div><dt>Bedrijf</dt><dd>Goedkope Truitjes Suriname N.V.</dd></div>
+            <div><dt>Adres</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Bindastraat+68+Paramaribo+Suriname" target="_blank" rel="noopener">Bindastraat no. 68, Paramaribo, Suriname</a></dd></div>
+            <div><dt>App</dt><dd><a href="https://wa.me/31637728128" target="_blank" rel="noopener">(+31) 6 377 28128</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:info@goedkopetruitjes.com">info@goedkopetruitjes.com</a></dd></div>
+            <div><dt>Openingstijden</dt><dd>Ma t/m vrijdag: 09:00 - 16:00<br>Za: 09:00 - 13:00</dd></div>
+            <div><dt>KKF-nummer</dt><dd>166754</dd></div>
+          </dl>
+          <div class="qr">
+            <img src="img/qr-whatsapp.png" width="96" height="96" loading="lazy" alt="QR-code om Goedkope Truitjes Suriname N.V. via WhatsApp te appen">
+            <p><strong>Scan en app ons</strong>Richt de camera van uw telefoon op de code.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SOCIALE MEDIA -->
+  <section class="section" id="sociale-media" aria-labelledby="social-titel">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Sociale media</span>
+        <h2 id="social-titel">Volg ons nieuwste werk.</h2>
+        <p>Bekijk nieuwe ontwerpen, geleverde schooluniformen en acties.</p>
+      </div>
+      <div class="socials">
+        <a class="soc soc-wa reveal" href="https://wa.me/31637728128" target="_blank" rel="noopener">
+          <span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg></span>
+          <span><b>WhatsApp</b><span>(+31) 6 377 28128</span></span>
+          <svg class="ext" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a class="soc soc-fb reveal" href="https://www.facebook.com/profile.php?id=100059966017037" target="_blank" rel="noopener">
+          <span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span>
+          <span><b>Facebook</b><span>Goedkope Truitjes Suriname</span></span>
+          <svg class="ext" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a class="soc soc-ig reveal" href="https://www.instagram.com/goedkopetruitjes/" target="_blank" rel="noopener">
+          <span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
+          <span><b>Instagram</b><span>@goedkopetruitjes</span></span>
+          <svg class="ext" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <img src="img/logo-new.webp" width="600" height="430" loading="lazy" alt="Logo Goedkope Truitjes Suriname N.V.">
+        <div><strong>Goedkope Truitjes Suriname N.V.</strong>T-shirts en poloshirts voor scholen, bedrijven en particulieren.</div>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Bindastraat no. 68, Paramaribo, Suriname</li>
+          <li>App: <a href="https://wa.me/31637728128" target="_blank" rel="noopener">(+31) 6 377 28128</a></li>
+          <li>E-mail: <a href="mailto:info@goedkopetruitjes.com">info@goedkopetruitjes.com</a></li>
+          <li>KKF no. 166754</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Snel naar</h4>
+        <ul>
+          <li><a href="#welkom">Welkom</a></li>
+          <li><a href="#samenwerking">Samenwerking met scholen</a></li>
+          <li><a href="#over-ons">Over ons</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#sociale-media">Sociale media</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="jaar">2026</span> Goedkope Truitjes Suriname N.V. Alle rechten voorbehouden.</span>
+      <a class="credit" href="https://www.facebook.com/profile.php?id=61596706709611" target="_blank" rel="noopener" aria-label="Created by AppSolute (opent Facebook in een nieuw tabblad)">
+        <span>Created by</span><span class="pill"><img src="img/appsolute.webp" width="353" height="90" loading="lazy" alt="AppSolute"></span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/31637728128" target="_blank" rel="noopener" aria-label="App ons via WhatsApp (opent in een nieuw tabblad)">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl">App ons</span>
+</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+
+<script>
+(function(){
+  "use strict";
+  var doc=document.documentElement; doc.classList.add("js");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("jaar").textContent=new Date().getFullYear();
+
+  /* ---------- Menu ---------- */
+  var toggle=document.querySelector(".menu-toggle"), menu=document.getElementById("menu");
+  function setMenu(open){toggle.setAttribute("aria-expanded",open);toggle.setAttribute("aria-label",open?"Menu sluiten":"Menu openen");menu.classList.toggle("open",open);}
+  toggle.addEventListener("click",function(){setMenu(toggle.getAttribute("aria-expanded")!=="true");});
+  menu.addEventListener("click",function(e){if(e.target.closest("a"))setMenu(false);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")setMenu(false);});
+
+  /* ---------- Slideshow: max 3 seconden per foto ---------- */
+  /* [bestand, alt-tekst, grootste breedte, staand] */
+  var PHOTOS=[
+    ["01","Blauwe, witte en limoengroene T-shirts met schoollogo voor De Vrije School",941,1],
+    ["02","Leerling in een blauwe schoolpolo met logo voor het schoolgebouw",1086,1],
+    ["03","Groen shirt met het logo van St. Kangoeroe Community School",1600,0],
+    ["04","Gele polo met het geborduurde logo van De Papegaaitjes",1022,1],
+    ["05","Rode shirts met een geprint schoollogo",1600,0],
+    ["06","Witte en blauwe schoolshirts met het logo van Ad Fontes Lyceum",1600,0],
+    ["07","Drie jongeren in een witte, groene en blauwe polo met logo",1536,0],
+    ["08","Lachend meisje in een turquoise T-shirt met logo",1086,1],
+    ["09","Groen T-shirt met peuterschoollogo, met kinderen op de achtergrond",1254,1],
+    ["10","Groene schoolpolo met logo in een klaslokaal",941,1]
+  ];
+  var DURATION=3000, slidesEl=document.getElementById("slides"), prog=document.getElementById("progress");
+  var hero=document.querySelector(".hero"), pauseBtn=document.getElementById("pause");
+  var slides=[slidesEl.firstElementChild], bars=[], cur=0, timer=null, paused=false;
+  slides[0].querySelector(".fg").alt=PHOTOS[0][1];
+  function set(p){return "img/gts-hero-"+p[0]+"-800.webp 800w, img/gts-hero-"+p[0]+"-"+p[2]+".webp "+p[2]+"w";}
+  PHOTOS.forEach(function(p,i){
+    if(i>0){
+      var li=document.createElement("li"); li.className="slide"+(p[3]?" portrait":"");
+      if(p[3]){var bg=document.createElement("img"); bg.className="bg"; bg.alt=""; bg.dataset.src="img/gts-hero-"+p[0]+"-800.webp"; li.appendChild(bg);}
+      var img=document.createElement("img"); img.className="fg"; img.alt=p[1]; img.decoding="async";
+      img.dataset.srcset=set(p); img.dataset.src="img/gts-hero-"+p[0]+"-800.webp";
+      img.sizes="100vw"; li.appendChild(img); slidesEl.appendChild(li); slides.push(li);
+    }
+    var b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label","Foto "+(i+1)+" van "+PHOTOS.length);
+    b.addEventListener("click",function(){go(i,true);}); prog.appendChild(b); bars.push(b);
+  });
+  function load(i){
+    slides[i].querySelectorAll("img").forEach(function(im){
+      if(im.dataset.srcset){im.srcset=im.dataset.srcset; delete im.dataset.srcset;}
+      if(im.dataset.src){im.src=im.dataset.src; delete im.dataset.src;}
+    });
+    return slides[i].querySelector(".fg");
+  }
+  function ready(img){return img.complete&&img.naturalWidth>0;}
+  function paint(){bars.forEach(function(b,j){b.classList.toggle("done",j<cur);b.classList.remove("is-active");});void prog.offsetWidth;bars[cur].classList.add("is-active");}
+  function go(n,manual){
+    n=(n+slides.length)%slides.length;
+    var img=load(n);
+    if(!ready(img)&&!manual){ /* trage verbinding: wacht kort op de volgende foto */
+      img.addEventListener("load",function(){go(n);},{once:true}); return;
+    }
+    var prev=slides[cur]; prev.classList.remove("is-active"); prev.classList.add("is-leaving");
+    setTimeout(function(){prev.classList.remove("is-leaving");},750);
+    cur=n; slides[cur].classList.add("is-active"); paint(); load((cur+1)%slides.length); schedule();
+  }
+  function schedule(){clearTimeout(timer); if(!paused) timer=setTimeout(function(){go(cur+1);},DURATION);}
+  pauseBtn.addEventListener("click",function(){
+    paused=!paused; hero.classList.toggle("paused",paused);
+    pauseBtn.setAttribute("aria-label",paused?"Diavoorstelling afspelen":"Diavoorstelling pauzeren");
+    pauseBtn.innerHTML=paused?'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>':'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>';
+    if(paused){clearTimeout(timer);}else{paint();schedule();}
+  });
+  document.addEventListener("visibilitychange",function(){if(document.hidden)clearTimeout(timer);else if(!paused)schedule();});
+  load(1); paint(); schedule();
+
+  /* ---------- Scholen: foto's A01-A03 wisselen ---------- */
+  var rot=document.querySelector(".aud-rot"), ri=0;
+  if(rot&&!reduce){var rimgs=rot.querySelectorAll("img");
+    setInterval(function(){ if(document.hidden) return; rimgs[ri].classList.remove("on"); ri=(ri+1)%rimgs.length; rimgs[ri].loading="eager"; rimgs[ri].classList.add("on"); },3500);}
+
+  /* ---------- Video's bij Over ons: alleen afspelen in beeld ---------- */
+  var vids=document.querySelectorAll(".about-videos video");
+  if(reduce){vids.forEach(function(v){v.controls=true;v.preload="metadata";});}
+  else if("IntersectionObserver" in window){
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target; if(e.isIntersecting){var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){v.controls=true;});} else v.pause();});},{threshold:.25});
+    vids.forEach(function(v){vo.observe(v);});
+  } else vids.forEach(function(v){v.controls=true;});
+
+  /* ---------- Reveal on scroll (inhoud is zonder JS gewoon zichtbaar) ---------- */
+  if(!reduce&&"IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
+    document.querySelectorAll(".reveal").forEach(function(el){
+      var r=el.getBoundingClientRect(); if(r.top>window.innerHeight){el.classList.add("pre");io.observe(el);}
+    });
+  }
+
+  /* ---------- Contactformulier ---------- */
+  var form=document.getElementById("contact-form"), thanks=document.getElementById("thanks"), errBox=document.getElementById("form-error"), btn=document.getElementById("submit-btn");
+  var vraag=document.getElementById("vraag");
+  document.querySelectorAll("[data-onderwerp]").forEach(function(a){
+    a.addEventListener("click",function(){ if(!vraag.value.trim()) vraag.value=a.dataset.onderwerp+": "; setTimeout(function(){vraag.focus({preventScroll:true});},500);});
+  });
+  var rules={
+    naam:function(v){return v.trim().length>=2;},
+    email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());},
+    app:function(v){var d=v.replace(/[\s\-().]/g,""); return /^\+?\d{7,15}$/.test(d);},
+    vraag:function(v){return v.trim().length>=10;}
+  };
+  function check(id){var el=document.getElementById(id), ok=rules[id](el.value), f=el.closest(".field"); f.classList.toggle("invalid",!ok); el.setAttribute("aria-invalid",!ok); return ok;}
+  Object.keys(rules).forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener("blur",function(){ if(el.value) check(id); });
+    el.addEventListener("input",function(){ if(el.closest(".field").classList.contains("invalid")) check(id); });
+  });
+  function waFallback(){
+    var t="Goedendag, mijn naam is "+form.naam.value.trim()+". "+vraag.value.trim();
+    return "https://wa.me/31637728128?text="+encodeURIComponent(t);
+  }
+  function done(){
+    var n=form.naam.value.trim().split(" ")[0];
+    document.getElementById("thanks-title").textContent="Bedankt, "+n+".";
+    form.hidden=true; thanks.hidden=false; thanks.focus();
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault(); errBox.hidden=true;
+    var bad=Object.keys(rules).filter(function(id){return !check(id);});
+    if(bad.length){document.getElementById(bad[0]).focus();return;}
+    if(form._honey.value){done();return;}
+    var endpoint=form.dataset.endpoint;
+    if(!endpoint){done();return;} /* voorbeeldweergave zonder verzendservice */
+    btn.disabled=true; btn.textContent="Bezig met versturen…";
+    var data={naam:form.naam.value.trim(),email:form.email.value.trim(),appnummer:form.appnummer.value.trim(),vraag:vraag.value.trim(),
+      _subject:"Nieuwe vraag via de website van "+form.naam.value.trim(),_replyto:form.email.value.trim(),_template:"table",_captcha:"false"};
+    fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(res){ if(res&&String(res.success)==="false") throw new Error("fail"); done(); })
+      .catch(function(){
+        errBox.innerHTML='Uw vraag kon niet worden verstuurd. Controleer uw internetverbinding en probeer het opnieuw, of <a href="'+waFallback()+'" target="_blank" rel="noopener">stuur uw vraag via WhatsApp</a>.';
+        errBox.hidden=false;
+      })
+      .then(function(){btn.disabled=false;btn.textContent="Verstuur uw vraag";});
+  });
+  document.getElementById("again").addEventListener("click",function(){form.reset();thanks.hidden=true;form.hidden=false;form.naam.focus();});
+})();
+</script>
+
+</body></html>
