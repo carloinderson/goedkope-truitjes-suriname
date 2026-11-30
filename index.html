@@ -1,6 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-
-<title>GTS Website</title>
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Goedkope Truitjes Suriname N.V. | Schooluniformen, T-shirts en polo's in Paramaribo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Goedkope Truitjes Suriname N.V. levert T-shirts en poloshirts voor kinderen en volwassenen. Wij nemen scholen de administratie en distributie van het schooluniform uit handen. Bindastraat 68, Paramaribo.">
 <meta name="theme-color" content="#4b5057">
@@ -9,7 +12,9 @@
 <meta property="og:site_name" content="Goedkope Truitjes Suriname N.V.">
 <meta property="og:title" content="Goedkope Truitjes Suriname N.V. | Schooluniformen, T-shirts en polo's">
 <meta property="og:description" content="T-shirts en poloshirts voor scholen, bedrijven en particulieren. Wij regelen de administratie en distributie van uw schooluniform.">
-<meta property="og:image" content="img/og-image.jpg">
+<meta property="og:url" content="https://goedkopetruitjes.com/">
+<meta property="og:image" content="https://goedkopetruitjes.com/img/og-image.jpg">
+<link rel="canonical" href="https://goedkopetruitjes.com/">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" as="image" href="img/gts-hero-01-800.webp" imagesrcset="img/gts-hero-01-800.webp 800w, img/gts-hero-01-941.webp 941w" imagesizes="100vw" fetchpriority="high">
@@ -21,6 +26,8 @@
   "@context": "https://schema.org",
   "@type": "ClothingStore",
   "name": "Goedkope Truitjes Suriname N.V.",
+  "url": "https://goedkopetruitjes.com/",
+  "image": "https://goedkopetruitjes.com/img/og-image.jpg",
   "description": "Leverancier van T-shirts en poloshirts voor kinderen en volwassenen, voor scholen, bedrijven en particulieren.",
   "address": {"@type": "PostalAddress", "streetAddress": "Bindastraat 68", "addressLocality": "Paramaribo", "addressCountry": "SR"},
   "telephone": "+31637728128",
@@ -354,7 +361,8 @@ form{display:grid;gap:18px}
 }
 @media (max-width:860px){.topinfo{display:none}}
 </style>
-
+</head>
+<body>
 <a class="skip" href="#inhoud">Direct naar de inhoud</a>
 
 <header class="site-header">
@@ -519,7 +527,7 @@ form{display:grid;gap:18px}
       </div>
       <div class="contact">
         <div class="card" id="form-card">
-          <form id="contact-form" novalidate data-endpoint="">
+          <form id="contact-form" novalidate data-endpoint="https://formsubmit.co/ajax/info@goedkopetruitjes.com">
             <div class="row">
               <div class="field">
                 <label for="naam">Naam</label>
@@ -554,7 +562,6 @@ form{display:grid;gap:18px}
             <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <h3 id="thanks-title">Bedankt voor uw bericht.</h3>
             <p>Uw vraag is verstuurd naar info@goedkopetruitjes.com. Wij nemen zo snel mogelijk contact met u op via e-mail of WhatsApp.</p>
-            <p><em>Let op: dit is de voorbeeldweergave. Hier wordt niets echt verstuurd.</em></p>
             <button class="btn btn-ghost" type="button" id="again">Nog een vraag stellen</button>
           </div>
         </div>
@@ -793,5 +800,5 @@ form{display:grid;gap:18px}
   document.getElementById("again").addEventListener("click",function(){form.reset();thanks.hidden=true;form.hidden=false;form.naam.focus();});
 })();
 </script>
-
-</body></html>
+</body>
+</html>
