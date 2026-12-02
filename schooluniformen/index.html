@@ -17,9 +17,7 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" as="image" href="/img/gts-2714-800.webp" imagesrcset="/img/gts-2714-800.webp 800w, /img/gts-2714-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap">
+<link rel="preload" href="/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,6 +58,8 @@
 }
 </script>
 <style>
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/eb-garamond-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/eb-garamond-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
   --ink:#15171b;--ink-soft:#4a4f57;--paper:#eceef0;--card:#ffffff;--mist:#e1e4e7;
   --green:#33373c;--green-deep:#4b5057;--red:#c8102e;--sun:#f7c600;--line:rgba(21,23,27,.12);--wa:#25d366;
@@ -242,7 +242,7 @@ p{margin:0}
 <header class="site-header">
   <nav class="wrap nav" aria-label="Hoofdmenu">
     <a class="brand" href="/" aria-label="Goedkope Truitjes Suriname N.V., naar de homepage">
-      <img src="/img/logo-new.webp" width="600" height="430" alt="Logo Goedkope Truitjes Suriname N.V.">
+      <img src="/img/logo-new-200.webp" srcset="/img/logo-new-200.webp 200w, /img/logo-new-400.webp 400w" sizes="92px" width="600" height="430" alt="Logo Goedkope Truitjes Suriname N.V.">
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu openen"><span></span></button>
     <ul class="menu" id="menu">
@@ -415,7 +415,7 @@ p{margin:0}
   <div class="wrap">
     <div class="foot">
       <div class="foot-brand">
-        <img src="/img/logo-new.webp" width="600" height="430" loading="lazy" alt="Logo Goedkope Truitjes Suriname N.V.">
+        <img src="/img/logo-new-400.webp" srcset="/img/logo-new-200.webp 200w, /img/logo-new-400.webp 400w" sizes="120px" width="600" height="430" loading="lazy" alt="Logo Goedkope Truitjes Suriname N.V.">
         <div><strong>Goedkope Truitjes Suriname N.V.</strong>T-shirts en poloshirts voor scholen, bedrijven en particulieren.</div>
       </div>
       <div>
