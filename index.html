@@ -798,14 +798,17 @@ form{display:grid;gap:18px}
     btn.disabled=true; btn.textContent="Bezig met versturen…";
     var data={naam:form.naam.value.trim(),email:form.email.value.trim(),appnummer:form.appnummer.value.trim(),vraag:vraag.value.trim(),
       _subject:"Nieuwe vraag via de website van "+form.naam.value.trim(),_replyto:form.email.value.trim(),_template:"table",_captcha:"false"};
-    fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+    /* na 15 seconden afbreken, zodat de knop nooit blijft hangen als de verzendservice niet reageert */
+    var ctrl=window.AbortController?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort();},15000);
+    fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
       .then(function(res){ if(res&&String(res.success)==="false") throw new Error("fail"); done(); })
       .catch(function(){
-        errBox.innerHTML='Uw vraag kon niet worden verstuurd. Controleer uw internetverbinding en probeer het opnieuw, of <a href="'+waFallback()+'" target="_blank" rel="noopener">stuur uw vraag via WhatsApp</a>.';
+        errBox.innerHTML='Uw vraag kon op dit moment niet worden verstuurd. <a href="'+waFallback()+'" target="_blank" rel="noopener">Stuur uw vraag via WhatsApp</a>, dan staat uw bericht al klaar. U kunt het ook later opnieuw proberen.';
         errBox.hidden=false;
       })
-      .then(function(){btn.disabled=false;btn.textContent="Verstuur uw vraag";});
+      .then(function(){clearTimeout(timer);btn.disabled=false;btn.textContent="Verstuur uw vraag";});
   });
   document.getElementById("again").addEventListener("click",function(){form.reset();thanks.hidden=true;form.hidden=false;form.naam.focus();});
 })();
