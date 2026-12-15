@@ -582,7 +582,7 @@ form{display:grid;gap:18px}
       </div>
       <div class="contact">
         <div class="card" id="form-card">
-          <form id="contact-form" novalidate data-endpoint="https://formsubmit.co/ajax/info@goedkopetruitjes.com">
+          <form id="contact-form" novalidate data-endpoint="https://gts-dashboard.indersonlatrell7.workers.dev/api/aanvraag">
             <div class="row">
               <div class="field">
                 <label for="naam">Naam</label>
@@ -616,7 +616,7 @@ form{display:grid;gap:18px}
           <div class="thanks" id="thanks" hidden tabindex="-1">
             <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <h3 id="thanks-title">Bedankt voor uw bericht.</h3>
-            <p>Uw vraag is verstuurd naar info@goedkopetruitjes.com. Wij nemen zo snel mogelijk contact met u op via e-mail of WhatsApp.</p>
+            <p>Uw vraag is verstuurd. Wij nemen zo snel mogelijk contact met u op via e-mail of WhatsApp.</p>
             <button class="btn btn-ghost" type="button" id="again">Nog een vraag stellen</button>
           </div>
         </div>
@@ -846,16 +846,16 @@ form{display:grid;gap:18px}
     var endpoint=form.dataset.endpoint;
     if(!endpoint){done();return;} /* voorbeeldweergave zonder verzendservice */
     btn.disabled=true; btn.textContent="Bezig met versturen…";
-    var data={naam:form.naam.value.trim(),email:form.email.value.trim(),appnummer:form.appnummer.value.trim(),vraag:vraag.value.trim(),
-      _subject:"Nieuwe vraag via de website van "+form.naam.value.trim(),_replyto:form.email.value.trim(),_template:"table",_captcha:"false"};
-    fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+    var data={naam:form.naam.value.trim(),email:form.email.value.trim(),appnummer:form.appnummer.value.trim(),vraag:vraag.value.trim(),_honey:""};
+    var ctl=new AbortController(), t=setTimeout(function(){ctl.abort();},15000);
+    fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:ctl.signal})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-      .then(function(res){ if(res&&String(res.success)==="false") throw new Error("fail"); done(); })
+      .then(function(res){ if(!res||!res.ok) throw new Error("fail"); done(); })
       .catch(function(){
         errBox.innerHTML='Uw vraag kon niet worden verstuurd. Controleer uw internetverbinding en probeer het opnieuw, of <a href="'+waFallback()+'" target="_blank" rel="noopener">stuur uw vraag via WhatsApp</a>.';
         errBox.hidden=false;
       })
-      .then(function(){btn.disabled=false;btn.textContent="Verstuur uw vraag";});
+      .then(function(){clearTimeout(t);btn.disabled=false;btn.textContent="Verstuur uw vraag";});
   });
   document.getElementById("again").addEventListener("click",function(){form.reset();thanks.hidden=true;form.hidden=false;form.naam.focus();});
 })();

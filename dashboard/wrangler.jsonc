@@ -1,0 +1,19 @@
+{
+  "name": "gts-dashboard",
+  "preview_urls": false,
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gts-voorraad",
+      "database_id": "69038625-0825-42c0-bc86-8628a8211f01"
+    }
+  ]
+}
