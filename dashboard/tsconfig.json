@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "types": [
+      "vite/client",
+      "@cloudflare/workers-types"
+    ]
+  },
+  "include": [
+    "src",
+    "worker"
+  ],
+  "exclude": [
+    "src/components/application/settings",
+    "src/components/application/medical",
+    "src/components/application/dashboard/dashboard-sidebar.tsx",
+    "src/components/application/dashboard/dashboard-team-links.ts",
+    "src/components/application/dashboard/dashboard-team-menu.tsx",
+    "src/components/application/dashboard/dashboard-team-tab-icon.tsx",
+    "src/components/application/dashboard/dashboard-user-menu.tsx"
+  ]
+}
