@@ -77,3 +77,27 @@ export async function api<T>(path: string, init?: { method?: string; body?: unkn
   }
   return data as T;
 }
+
+/* ------------------------------------------------------------------ facturen */
+
+export type InvoiceLine = { id: number; invoice_id: number; omschrijving: string; aantal: number; prijs: number };
+export type InvoiceStatus = "open" | "betaald" | "geannuleerd";
+export type Invoice = {
+  id: number; nummer: number; created_at: string; datum: string; klant_naam: string; tav: string | null; adres: string | null;
+  telefoon: string | null; betaalwijze: string; btw_pct: number; opmerking: string | null; status: InvoiceStatus;
+  betaald_at: string | null; gemaakt_door: string | null; regels: InvoiceLine[];
+};
+
+const nf2 = new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** Bedrag zoals op de factuur: SRD 5.250,00 */
+export const srd2 = (n: number) => `SRD ${nf2.format(n)}`;
+/** 2026-09-22 wordt 22.09.2026 */
+export const factuurDatum = (ymd: string) => ymd.split("-").reverse().join(".");
+/** Doorlopende teller, het jaar komt uit de factuurdatum: GTSNV2026-0938 */
+export const factuurNummer = (i: { nummer: number; datum: string }) => `GTSNV${i.datum.slice(0, 4)}-${String(i.nummer).padStart(4, "0")}`;
+export const factuurTotalen = (i: { regels: { aantal: number; prijs: number }[]; btw_pct: number }) => {
+  const excl = Math.round(i.regels.reduce((t, r) => t + r.aantal * r.prijs, 0) * 100) / 100;
+  const btw = Math.round(excl * i.btw_pct) / 100;
+  return { excl, btw, totaal: Math.round((excl + btw) * 100) / 100 };
+};
+export const todayYmd = () => dayKey(new Date());

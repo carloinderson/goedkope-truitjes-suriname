@@ -1,0 +1,63 @@
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/poppins/800.css";
+
+/* De factuur is een document: vaste kleuren, los van licht of donker thema. Breedte 794px = A4 (210mm) op 96dpi. */
+.inv-overlay { position: fixed; inset: 0; z-index: 100; overflow: auto; background: rgba(15,15,15,.72); padding: 0 16px 40px; }
+.inv-toolbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 794px; margin: 0 auto; padding: 14px 0; }
+.inv-sheet {
+  box-sizing: border-box; width: 794px; min-height: 1123px; margin: 0 auto; background: #fff; color: #0d0d0d;
+  font-family: "Poppins", system-ui, sans-serif; font-size: 13px; line-height: 1.45; position: relative; overflow: hidden;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+.inv-sheet * { box-sizing: border-box; }
+.inv-head { background: #0d0d0d; color: #fff; height: 193px; padding: 0 45px; display: flex; align-items: center; gap: 28px; }
+.inv-logo { width: 83px; height: 83px; border-radius: 14px; background: #000; flex: none; overflow: hidden; }
+.inv-logo img { width: 100%; height: 100%; display: block; }
+.inv-head-text { flex: 1; min-width: 0; }
+.inv-title { margin: 0; font-size: 54px; line-height: 1; font-weight: 700; letter-spacing: .2em; }
+.inv-company { margin: 14px 0 6px; font-size: 18px; font-weight: 600; }
+.inv-address { margin: 0; font-size: 11.5px; color: #a8a8a8; line-height: 1.5; }
+.inv-qr { width: 75px; height: 75px; border-radius: 10px; background: #fff; padding: 5px; flex: none; align-self: flex-start; margin-top: 34px; }
+.inv-qr img { width: 100%; height: 100%; display: block; }
+.inv-meta { display: grid; grid-template-columns: 261px 250px 1fr; gap: 0; padding: 38px 45px 0; }
+.inv-label { margin: 0 0 4px; font-size: 8.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #8a8a8a; }
+.inv-strong { margin: 0; font-size: 14.5px; font-weight: 600; }
+.inv-small { margin: 0; font-size: 12.5px; color: #333; }
+.inv-meta .row2 { margin-top: 30px; }
+.inv-table { width: calc(100% - 90px); margin: 48px 45px 0; border-collapse: collapse; }
+.inv-table th { background: #0d0d0d; color: #fff; font-weight: 600; font-size: 12.5px; padding: 14px 16px; text-align: right; }
+.inv-table th:first-child, .inv-table td:first-child { text-align: left; }
+.inv-table th.c, .inv-table td.c { text-align: center; }
+.inv-table td { padding: 15px 16px; border-bottom: 1px solid #e6e6e6; font-size: 13px; text-align: right; }
+.inv-table td.sub { border: 0; font-weight: 600; padding-top: 14px; }
+.inv-lower { display: flex; justify-content: space-between; align-items: flex-start; gap: 36px; padding: 40px 45px 0; }
+.inv-notes { flex: 1; font-size: 10.5px; color: #777; line-height: 1.6; padding-top: 14px; white-space: pre-line; }
+.inv-totals { width: 330px; flex: none; background: #f1f1f1; border-radius: 14px; padding: 24px 24px 22px; }
+.inv-totals .line { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.inv-totals .line b { font-weight: 700; }
+.inv-totals .due { margin-top: 18px; padding-top: 18px; border-top: 1px solid #d9d9d9; display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 19px; }
+.inv-foot { margin: 40px 45px 0; background: #f1f1f1; border-radius: 14px; padding: 26px 30px; display: grid; grid-template-columns: 1fr 1fr; }
+.inv-foot > div:first-child { padding-right: 24px; border-right: 1px solid #d4d4d4; }
+.inv-foot > div:last-child { padding-left: 30px; }
+.inv-foot .name { margin: 0 0 4px; font-size: 14.5px; font-weight: 600; }
+.inv-foot .bank { margin: 0; font-size: 10.5px; color: #444; line-height: 1.6; }
+.inv-foot .sig { margin: 0; font-size: 12px; }
+.inv-foot .sig-name { margin: 4px 0 0; font-size: 14.5px; font-weight: 700; }
+.inv-foot .sig-role { margin: 0; font-size: 12px; color: #666; }
+.inv-foot .sig-date { margin: 10px 0 0; font-size: 10.5px; color: #999; }
+.inv-void { position: absolute; top: 420px; left: 0; right: 0; text-align: center; font-size: 110px; font-weight: 800; letter-spacing: .1em; color: rgba(200,16,46,.16); transform: rotate(-18deg); pointer-events: none; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff !important; }
+  #root { display: none !important; }
+  .inv-overlay { position: static; overflow: visible; background: none; padding: 0; }
+  .inv-toolbar { display: none !important; }
+  .inv-zoom { zoom: 1 !important; }
+  /* Geen vaste hoogte: een lange factuur loopt door op een tweede pagina in plaats van afgekapt te worden. */
+  .inv-sheet { zoom: 1 !important; box-shadow: none; width: 210mm; min-height: 296mm; margin: 0; overflow: visible; }
+  .inv-table tr, .inv-totals, .inv-foot { break-inside: avoid; }
+}

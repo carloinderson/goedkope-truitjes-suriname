@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { RiDashboard3Line, RiLogoutBoxRLine, RiShoppingBag3Line, RiMailLine, RiPriceTag3Line, RiReceiptLine, RiStore2Line } from "@remixicon/react";
+import { RiDashboard3Line, RiLogoutBoxRLine, RiShoppingBag3Line, RiMailLine, RiFileTextLine, RiPriceTag3Line, RiReceiptLine, RiStore2Line } from "@remixicon/react";
 import { Toaster } from "@/components/base/toast/toast";
 import { ThemeToggle } from "@/components/application/theme/theme-toggle";
 import { Button } from "@/components/base/buttons/button";
@@ -13,14 +13,16 @@ import { Kassa } from "@/views/Kassa";
 import { Sales } from "@/views/Sales";
 import { Orders } from "@/views/Orders";
 import { Aanvragen } from "@/views/Aanvragen";
+import { Invoices } from "@/views/Invoices";
 
-type Tab = "overzicht" | "voorraad" | "kassa" | "bestellingen" | "aanvragen" | "verkopen";
+type Tab = "overzicht" | "voorraad" | "kassa" | "bestellingen" | "aanvragen" | "facturen" | "verkopen";
 const NAV: { id: Tab; label: string; icon: typeof RiDashboard3Line }[] = [
   { id: "overzicht", label: "Overzicht", icon: RiDashboard3Line },
   { id: "voorraad", label: "Voorraad", icon: RiStore2Line },
   { id: "kassa", label: "Kassa", icon: RiPriceTag3Line },
   { id: "bestellingen", label: "Bestellingen", icon: RiShoppingBag3Line },
   { id: "aanvragen", label: "Aanvragen", icon: RiMailLine },
+  { id: "facturen", label: "Facturen", icon: RiFileTextLine },
   { id: "verkopen", label: "Verkopen", icon: RiReceiptLine },
 ];
 
@@ -110,12 +112,13 @@ export function App() {
           {tab === "kassa" && <Kassa data={data} go={go} />}
           {tab === "bestellingen" && <Orders data={data} />}
           {tab === "aanvragen" && <Aanvragen />}
+          {tab === "facturen" && <Invoices data={data} />}
           {tab === "verkopen" && <Sales data={data} />}
         </div>
       </main>
 
       {/* Onderbalk (mobiel) */}
-      <nav aria-label="Hoofdmenu" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-border-table bg-background-primary-default/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+      <nav aria-label="Hoofdmenu" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-7 border-t border-border-table bg-background-primary-default/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
         {NAV.map((n) => (
           <button key={n.id} onClick={() => go(n.id)} aria-current={tab === n.id ? "page" : undefined}
             className={cx("flex h-16 cursor-pointer flex-col items-center justify-center gap-1 text-caption-1-medium outline-none", tab === n.id ? "text-text-primary" : "text-text-tertiary")}>

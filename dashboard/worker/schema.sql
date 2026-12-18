@@ -72,3 +72,29 @@ CREATE TABLE IF NOT EXISTS aanvragen (
   vraag TEXT NOT NULL,
   afgehandeld INTEGER NOT NULL DEFAULT 0
 );
+
+-- Facturen. 'nummer' is een doorlopende teller (laatste handmatige factuur was 0938), het jaar komt uit de factuurdatum.
+CREATE TABLE IF NOT EXISTS invoices (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nummer INTEGER NOT NULL UNIQUE,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  datum TEXT NOT NULL,                       -- factuurdatum, YYYY-MM-DD
+  klant_naam TEXT NOT NULL,
+  tav TEXT,
+  adres TEXT,
+  telefoon TEXT,
+  betaalwijze TEXT NOT NULL DEFAULT 'Overmaking',
+  btw_pct REAL NOT NULL DEFAULT 0,
+  opmerking TEXT,
+  status TEXT NOT NULL DEFAULT 'open',       -- open | betaald | geannuleerd
+  betaald_at TEXT,
+  gemaakt_door TEXT
+);
+CREATE TABLE IF NOT EXISTS invoice_lines (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  invoice_id INTEGER NOT NULL REFERENCES invoices(id),
+  omschrijving TEXT NOT NULL,
+  aantal INTEGER NOT NULL,
+  prijs REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_invoice_lines_invoice ON invoice_lines(invoice_id);
