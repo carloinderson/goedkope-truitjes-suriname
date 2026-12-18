@@ -121,6 +121,20 @@ async function listOrders(env: Env) {
   return orders.map((o) => ({ ...o, regels: by.get(o.id) ?? [] }));
 }
 
+/** Eerste factuurnummer dat het dashboard uitgeeft: GTSNV2026-0938 was de laatste die handmatig is gemaakt. */
+const FIRST_INVOICE = 939;
+
+async function listInvoices(env: Env) {
+  const { results: invoices } = await env.DB.prepare("SELECT * FROM invoices ORDER BY nummer DESC LIMIT 500").all<{ id: number }>();
+  const volgend = ((await env.DB.prepare("SELECT MAX(nummer) AS m FROM invoices").first<{ m: number | null }>())?.m ?? FIRST_INVOICE - 1) + 1;
+  if (!invoices.length) return { facturen: [], volgend };
+  const minId = Math.min(...invoices.map((i) => i.id));
+  const { results: lines } = await env.DB.prepare("SELECT * FROM invoice_lines WHERE invoice_id >= ? ORDER BY id").bind(minId).all<{ invoice_id: number }>();
+  const by = new Map<number, unknown[]>();
+  for (const l of lines) by.set(l.invoice_id, [...(by.get(l.invoice_id) ?? []), l]);
+  return { facturen: invoices.map((i) => ({ ...i, regels: by.get(i.id) ?? [] })), volgend };
+}
+
 async function listItems(env: Env) {
   const { results } = await env.DB.prepare("SELECT * FROM items WHERE actief = 1 ORDER BY klant, model, kleur, maat").all();
   return results;
@@ -279,6 +293,38 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
     if (!r.ok) return fail(r.fout);
     await env.DB.prepare("UPDATE orders SET status = 'opgehaald', sale_id = ?, afgerond_at = datetime('now') WHERE id = ?").bind(r.id, id).run();
     return json({ ok: true, sale_id: r.id, totaal: r.totaal });
+  }
+
+  if (path === "/api/invoices" && method === "GET") return json(await listInvoices(env));
+
+  if (path === "/api/invoices" && method === "POST") {
+    const b = (await req.json().catch(() => ({}))) as Record<string, unknown> & { regels?: { omschrijving?: string; aantal?: number; prijs?: number }[] };
+    const klant = str(b.klant_naam, 80);
+    if (!klant) return fail("Vul de naam van de klant in.");
+    const datum = str(b.datum, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(datum) || Number.isNaN(Date.parse(datum))) return fail("Kies een geldige factuurdatum.");
+    const regels = (b.regels ?? []).map((r) => ({ omschrijving: str(r.omschrijving, 200), aantal: int(r.aantal), prijs: Math.max(0, num(r.prijs)) }));
+    if (!regels.length || regels.some((r) => !r.omschrijving || r.aantal < 1)) return fail("Elke regel heeft een omschrijving en een aantal van minstens 1 nodig.");
+    const btw = Math.min(100, Math.max(0, num(b.btw_pct)));
+    // De teller loopt door over de jaren heen; de INSERT..SELECT is één statement, dus twee gelijktijdige facturen krijgen nooit hetzelfde nummer.
+    const res = await env.DB.prepare(
+      `INSERT INTO invoices (nummer, datum, klant_naam, tav, adres, telefoon, betaalwijze, btw_pct, opmerking, gemaakt_door)
+       SELECT COALESCE(MAX(nummer), ?) + 1, ?, ?, ?, ?, ?, ?, ?, ?, ? FROM invoices`,
+    ).bind(FIRST_INVOICE - 1, datum, klant, str(b.tav, 80) || null, str(b.adres, 160) || null, str(b.telefoon, 30) || null,
+      str(b.betaalwijze, 30) || "Overmaking", btw, str(b.opmerking, 600) || null, sessie.naam).run();
+    const id = res.meta.last_row_id as number;
+    await env.DB.batch(regels.map((r) => env.DB.prepare("INSERT INTO invoice_lines (invoice_id, omschrijving, aantal, prijs) VALUES (?,?,?,?)").bind(id, r.omschrijving, r.aantal, r.prijs)));
+    return json({ id }, 201);
+  }
+
+  const invMatch = path.match(/^\/api\/invoices\/(\d+)\/status$/);
+  if (invMatch && method === "POST") {
+    const b = (await req.json().catch(() => ({}))) as { status?: string };
+    if (b.status !== "open" && b.status !== "betaald" && b.status !== "geannuleerd") return fail("Onbekende status.");
+    const res = await env.DB.prepare("UPDATE invoices SET status = ?, betaald_at = ? WHERE id = ?")
+      .bind(b.status, b.status === "betaald" ? new Date().toISOString().slice(0, 19).replace("T", " ") : null, Number(invMatch[1])).run();
+    if (!res.meta.changes) return fail("Factuur niet gevonden.", 404);
+    return json({ ok: true });
   }
 
   if (path === "/api/stats/maanden" && method === "GET") {
